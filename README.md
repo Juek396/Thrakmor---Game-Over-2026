@@ -2,6 +2,14 @@
 
 *Created for Game Over 2026 – Decentraland Game Jam.*
 
+## Play Online
+
+**Final Boss** is deployed live in Decentraland! Visitors can simply visit the link below and start playing immediately—no local setup required:
+
+👉 **[Play Final Boss in Decentraland](https://decentraland.org/events?world=juek396.dcl.eth)**
+
+---
+
 ## Game Description
 
 **Final Boss** is a 5-minute boss fight experience built on Decentraland SDK 7.
@@ -12,7 +20,9 @@ Your goal is simple: **survive the battle and defeat the Final Boss.**
 
 ---
 
-## Previewing the Scene
+## Previewing the Scene Locally
+
+If you want to run or modify the project locally:
 
 ### Option 1: Decentraland Editor (Visual Studio Code)
 1. Download or clone this repository.
