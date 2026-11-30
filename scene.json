@@ -1,0 +1,75 @@
+{
+  "ecs7": true,
+  "runtimeVersion": "7",
+  "display": {
+    "title": "Thrakmor Final Boss – The Ultimate Battle",
+    "description": "Enter an epic battle against an ancient monster. Choose your weapon, master your attacks, and survive the boss's deadly abilities. Fight with an Axe, Sword, or Knife, and unlock the powerful Hammer when your health drops below 50%. Defeat the monster to claim victory.",
+    "navmapThumbnail": "images/scene-thumbnail.png",
+    "favicon": "favicon_asset"
+  },
+  "owner": "",
+  "contact": {
+    "name": "SDK",
+    "email": ""
+  },
+  "main": "bin/index.js",
+  "tags": [],
+  "scene": {
+    "parcels": [
+      "0,0",
+      "0,1",
+      "0,2",
+      "0,3",
+      "1,0",
+      "1,1",
+      "1,2",
+      "1,3",
+      "2,0",
+      "2,1",
+      "2,2",
+      "2,3",
+      "3,0",
+      "3,1",
+      "3,2",
+      "3,3"
+    ],
+    "base": "0,0"
+  },
+  "worldConfiguration": {
+    "name": "juek396.dcl.eth",
+    "private": false
+  },
+  "spawnPoints": [
+    {
+      "name": "spawn1",
+      "default": true,
+      "position": {
+        "x": [
+          27.5,
+          28.5
+        ],
+        "y": [
+          16.5,
+          16.5
+        ],
+        "z": [
+          26,
+          27
+        ]
+      },
+      "cameraTarget": {
+        "x": 28.1,
+        "y": 15.5,
+        "z": 36.5
+      }
+    }
+  ],
+  "featureToggles": {
+    "voiceChat": "enabled",
+    "portableExperiences": "enabled"
+  },
+  "source": {
+    "origin": "creator-hub",
+    "projectId": "af61797a-61da-420c-8d9b-ff11bc632cb0"
+  }
+}
