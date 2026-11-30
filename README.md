@@ -1,265 +1,129 @@
-# SDK7 Template scene
+# Final Boss – The Ultimate Battle
 
-## Try it out
+*Created for Game Over 2026 – Decentraland Game Jam.*
 
-**Previewing the scene**
+## Game Description
 
-1. Download this repository.
+**Final Boss** is a 5-minute boss fight experience built on Decentraland SDK 7.
 
-2. Install the [Decentraland Editor](https://docs.decentraland.org/creator/development-guide/sdk7/editor/)
+Enter an ancient battlefield and face a powerful monster in an intense survival battle. Choose your weapon, learn the boss's attack patterns, dodge incoming attacks, and deal enough damage to defeat the monster before it defeats you.
 
-3. Open a Visual Studio Code window on this scene's root folder. Not on the root folder of the whole repo, but instead on this sub-folder that belongs to the scene.
+Your goal is simple: **survive the battle and defeat the Final Boss.**
 
-4. Open the Decentraland Editor tab, and press **Run Scene**
+---
 
-Alternatively, you can use the command line. Inside this scene root directory run:
+## Previewing the Scene
 
-```
+### Option 1: Decentraland Editor (Visual Studio Code)
+1. Download or clone this repository.
+2. Install the [Decentraland Editor](https://docs.decentraland.org/creator/development-guide/sdk7/editor/) extension in Visual Studio Code.
+3. Open a Visual Studio Code window directly on this scene's root folder (not on the root folder of the whole repo if nested).
+4. Open the **Decentraland Editor** tab and press **Run Scene**.
+
+### Option 2: Command Line
+Inside this scene's root directory, run:
+
+```bash
+npm install
 npm run start
 ```
 
-## What's new on SDK 7
+---
 
-Below are some basic concepts about the SDK 7 syntax. For more details, see the [Documentation site](https://docs.decentraland.org/creator/).
+## The Story
 
-### Entities
+An ancient monster stands in the middle of a forgotten battlefield. It has awakened, and its power threatens anyone who dares to challenge it.
 
-An Entity is just an ID. It is an abstract concept not represented by any data structure. There is no "class Entity". Just a number that is used as a reference to group different components.
+You enter the arena as the challenger. Before the battle begins, you must choose your weapon. The monster then introduces itself, and the fight begins.
 
-```ts
-const myEntity = engine.addEntity()
-console.console.log(myEntity) // 100
+There is no easy way out. You must use your skills, timing, and strategy to survive.
 
-// Remove Entity
-engine.removeEntity(myEntity)
-```
+---
 
-> Note: Note that it's no longer necessary to separately create an entity and then add it to the engine, this is all done in a single act.
+## Choose Your Weapon
 
-### Components
+Before entering the fight, choose one of three weapons to define your fighting style:
 
-The component is just a data container, WITHOUT any functions.
+- **Axe:** A powerful throwing weapon. Aim at the boss and throw the axe to deal damage. The axe returns automatically after the throw.
+- **Sword:** A close-combat weapon for attacking the boss.
+- **Knife:** A lightweight weapon for quick attacks.
 
-To add a component to an entity, the entry point is now the component type, not the entity.
+---
 
-```ts
-Transform.create(myEntity, <params>)
-```
+## Gameplay
 
-This is different from how the syntax was in SDK6:
+The game is designed as a short, approximately 5-minute boss fight. Once you select your weapon, the boss appears and delivers its introduction. When the speech ends, the battle begins.
 
-```ts
-// OLD Syntax
-myEntity.addComponent(Transform)
-```
+### During the Fight
+- Move around the battlefield to avoid attacks.
+- Aim and attack the boss using your selected weapon.
+- Watch the boss's movements and react to its attacks.
+- Avoid getting hit by normal and special attacks.
+- Keep track of your health and the boss's health.
+- Find opportunities to attack when the boss is vulnerable (**the boss cannot be damaged during its attack animations**).
 
-#### Base Components
+The boss has multiple attack animations and becomes more aggressive as its health decreases.
 
-Base components already come packed as part of the SDK. Most of them interact directly with the renderer in some way. This is the full list of currently supported base components:
+---
 
-- Transform
-- Animator
-- Material
-- MeshRenderer
-- MeshCollider
-- AudioSource
-- AudioStream
-- AvatarAttach
-- AvatarModifierArea
-- AvatarShape
-- Billboard
-- CameraMode
-- CameraModeArea
-- GltfContainer
-- NftShape
-- PointerEventsResult
-- PointerHoverFeedback
-- PointerLock
-- Raycast
-- RaycastResult
-- TextShape
-- VisibilityComponent
+## The Boss
 
-```ts
-const entity = engine.addEntity()
-Transfrom.create(entity, {
-  position: Vector3.create(12, 1, 12)
-  scale: Vector3.One(),
-  rotation: Quaternion.Identity()
-})
-GltfContainer.create(zombie, {
-  withCollisions: true,
-  isPointerBlocker: true,
-  visible: true,
-  src: 'models/zombie.glb'
-})
-```
+The ancient monster is the main challenge of the game and features dynamic combat behaviors:
 
-#### Custom Components
+- **Normal Attack:** The boss attacks the player when they are within its attack range.
+- **Special Attack:** A stronger attack that makes the battle significantly more dangerous.
+- **Movement:** The boss moves around the battlefield and actively approaches the player.
+- **Damage Reaction:** The boss reacts when successfully hit during vulnerable windows.
+- **Increasing Aggression:** As its health decreases, its attack speed and special-attack frequency increase.
 
-Each component must have a unique number ID. If a number is repeated, the engine or another player receiving updates might apply changes to the wrong component. Note that numbers 1-2000 are reserved for the base components.
+---
 
-When creating a custom component you declare the schema of the data to be stored in it. Every field in a component MUST belong to one of the built-in special schemas provided as part of the SDK. These special schemas include extra functionality that allows them to be serialized/deserialized.
+## Rage Mode – Unlock the Hammer
 
-Currently, the names of these special schemas are:
+The battle becomes more intense when your health drops **below 50%**. At this point, you enter **Rage Mode**:
 
-##### Primitives
+- Your current weapon is replaced with a powerful **Hammer**.
+- A thunder effect announces the transformation.
+- Your character performs an excited jump animation.
+- Hammer attacks deal **3 times** the normal damage.
 
-1. `Schemas.Boolean`: true or false (serialized as a Byte)
-2. `Schemas.String`: UTF8 strings (serialized length and content)
-3. `Schemas.Float`: single precission float
-4. `Schemas.Double`: double precision float
-5. `Schemas.Byte`: a single byte, integer with range 0..255
-6. `Schemas.Short`: 16 bits signed-integer with range -32768..32767
-7. `Schemas.Int`: 32 bits signed-integer with range -2³¹..(2³¹-1)
-8. `Schemas.Int64`: 64 bits signed-integer
-9. `Schemas.Number`: an alias to Schemas.Float
+Rage Mode gives you a final opportunity to turn the battle around.
 
-##### Specials
+---
 
-10. `Schemas.Entity`: a wrapper to int32 that casts the type to `Entity`
-11. `Schemas.Vector3`: a Vector3 with { x, y, z }
-12. `Schemas.Quaternion`: a Quaternion with { x, y, z, w}
-13. `Schemas.Color3`: a Color3 with { r, g, b }
-14. `Schemas.Color4`: a Colo4 with { r, g, b, a }
+## Health and Combat
 
-##### Schema generator
+Both the player and the boss have health indicators:
 
-15. `Schemas.Enum`: passing the serialization Schema and the original Enum as generic
-16. `Schemas.Array`: passing the item Schema
-17. `Schemas.Map`: passing a Map with Schemas as values
-18. `Schemas.Optional`: passing the schema to serialize
+- Successful attacks reduce the boss's health.
+- Boss attacks reduce the player's health.
+- Avoiding damage is just as important as attacking.
+- The boss becomes more aggressive as it gets weaker.
 
-Below are some examples of how these schemas can be declared.
+Keep an eye on both health bars—one mistake can end the fight.
 
-```ts
-const object = Schemas.Map({ x: Schemas.Int }) // { x: 1 }
+---
 
-const array = Schemas.Map(Schemas.Int) // [1,2,3,4]
+## Victory & Game Over
 
-const objectArray = Schemas.Array(Schemas.Map({ x: Schemas.Int })) // [{ x: 1 }, { x: 2 }]
+- **Victory:** When the boss's health reaches zero, the monster is defeated. The boss performs its death animation and delivers its final speech. After the speech finishes, the victory screen appears with a victory anthem.
+- **Game Over:** If the player's health reaches zero before the boss is defeated, the player loses the battle. The defeat screen appears, and the player can try again.
 
-const BasicSchemas = Schemas.Map({
-  x: Schemas.Int,
-  y: Schemas.Float,
-  text: Schemas.String,
-  flag: Schemas.Boolean
-}) // { x: 1, y: 1.412, text: 'ecs 7 text', flag: true }
+---
 
-const VelocitySchema = Schemas.Map({
-  x: Schemas.Float,
-  y: Schemas.Float,
-  z: Schemas.Float
-})
-```
+## Controls
 
-To then create a custom component using one of these schemas, use the following syntax:
+| Key / Input | Action |
+| :--- | :--- |
+| **W / A / S / D** | Move the player |
+| **Mouse** | Aim |
+| **Left Click** *(or primary attack input)* | Attack with the selected weapon |
+| **E** | Throw the axe *(when using the Axe weapon)* |
 
-```ts
-export const myCustomComponent = engine.defineComponent(MyDataSchema, ComponentID)
-```
+---
 
-For contrast, below is an example of how components were constructed prior to SDK 7.
+## The Experience
 
-```ts
-/**
- * OLD SDK
- */
+**Final Boss** is designed to deliver a complete boss-fight experience in a short session. It combines weapon selection, character animations, enemy AI, combat, special attacks, a rage transformation, sound effects, background music, and victory and defeat sequences.
 
-// Define Component
-@Component('velocity')
-export class Velocity extends Vector3 {
-  constructor(x: number, y: number, z: number) {
-    super(x, y, z)
-  }
-}
-// Create entity
-const wheel = new Entity()
-
-// Create instance of component with default values
-wheel.addComponent(new WheelSpin())
-
-/**
- * ECS 7
- */
-// Define Component
-const VelocitySchema = Schemas.Map({
-  x: Schemas.Float,
-  y: Schemas.Float,
-  z: Schemas.Float
-})
-const COMPONENT_ID = 2008
-const VelocityComponent = engine.defineComponent(Velocity, COMPONENT_ID)
-// Create Entity
-const entity = engine.addEntity()
-
-// Create instance of component
-VelocityComponent.create(entity, { x: 1, y: 2.3, z: 8 })
-
-// Remove instance of a component
-VelocityComponent.deleteFrom(entity)
-```
-
-### Systems
-
-Systems are pure & simple functions.
-All your logic comes here.
-A system might hold data which is relevant to the system itself, but no data about the entities it processes.
-
-To add a system, all you need to do is define a function and add it to the engine. The function may optionally include a `dt` parameter with the delay since last frame, just like in prior versions of the SDK.
-
-```ts
-// Basic system
-function mySystem() {
-  console.log('my system is running')
-}
-
-engine.addSystem(mySystem)
-
-// System with dt
-function mySystemDT(dt: number) {
-  console.log('time since last frame:  ', dt)
-}
-
-engine.addSystem(mySystemDT)
-```
-
-#### Query components
-
-The way to group/query the components inside systems is using the method getEntitiesWith.
-`engine.getEntitiesWith(...components)`.
-
-```ts
-function physicsSystem(dt: number) {
-  for (const [entity, transform, velocity] of engine.getEntitiesWith(Transform, Velocity)) {
-    // transform & velocity are read only components.
-    if (transform.position.x === 10) {
-      // To update a component, you need to call the `.mutable` method
-      const mutableVelocity = VelocityComponent.getMutable(entity)
-      mutableVelocity.x += 1
-    }
-  }
-}
-
-// Add system to the engine
-engine.addSystem(physicsSystem)
-
-// Remove system
-engine.removeSystem(physicsSystem)
-```
-
-### Mutability
-
-Mutability is now an important distinction. We can choose to deal with mutable or with immutable versions of a component. We should use `getMutable` only when we plan to make changes to a component. Dealing with immutable versions of components results in a huge gain in performance.
-
-The `.get()` function in a component returns an immutable version of the component. You can only read its values, but can't change any of the properties on it.
-
-```ts
-const immutableTransform = Transform.get(myEntity)
-```
-
-To fetch the mutable version of a component, call it via `ComponentDefinition.getMutable()`. For example:
-
-```ts
-const mutableTransform = Transform.getMutable(myEntity)
-```
+*Choose your weapon. Enter the battlefield. Survive the monster's attacks. You have five minutes. Defeat the Final Boss!*
